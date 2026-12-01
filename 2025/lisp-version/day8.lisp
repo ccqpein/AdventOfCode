@@ -90,10 +90,10 @@
                           (if (= len (hash-table-count visited))
                               (return-from day8-2 (* (first a) (first b))))))))))
 
-(multiple-value-bind (d m len)
-    (parse-input *input-demo*)
-  (loop for dd in d
-        do (format t "~a~%" (gethash dd m))))
+;; (multiple-value-bind (d m len)
+;;     (parse-input *input-demo*)
+;;   (loop for dd in d
+;;         do (format t "~a~%" (gethash dd m))))
 
 ;; (multiple-value-bind (d m len)
 ;;     (parse-input *input-demo*)

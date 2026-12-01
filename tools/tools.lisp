@@ -10,6 +10,8 @@
 ;; Hash set below
 ;;;;;;;;;;;;;;
 
+;;:= todo: https://github.com/kchanqvq/lp-hash-table
+
 (defstruct (hash-set (:conc-name set-)
                      (:copier nil))
   "hash set"
@@ -564,6 +566,22 @@ Like: https://adventofcode.com/2024/day/12"
                   :parents-table (if union-find
                                      (make-hash-table :test 'equal))))
 
+(defun dsu-find (g id)
+  "the find part of algorithm union find"
+  (let ((parent-table (agraph-parents-table g)))
+    (if (not (equal (gethash id parent-table)
+                    id))
+        (setf (gethash id parent-table) (dsu-find g (gethash id parent-table))))
+    (gethash id parent-table)))
+
+(defun dsu-union (g id other-id)
+  "the union part of algorithm union find"
+  (let ((x (dsu-find g id))
+        (y (dsu-find g other-id)))
+    (if (not (equal x y))
+        (setf (gethash y (agraph-parents-table g)) x)
+        nil)))
+
 (defun insert-graph-node (graph id other-id weight)
   "id --weight-> other-id. other-id isn't ensure unique"
   (cond ((eq 'directed (agraph-graph-type graph))
@@ -683,22 +701,6 @@ try to walk all points"
             unless (member n visited :test 'equal)
               append (find-id graph n end-id
                               :visited (cons start-id visited)))))
-
-(defun dsu-find (g id)
-  "the find part of algorithm union find"
-  (let ((parent-table (agraph-parents-table g)))
-    (if (not (equal (gethash id parent-table)
-                    id))
-        (setf (gethash id parent-table) (dsu-find g (gethash id parent-table))))
-    (gethash id parent-table)))
-
-(defun dsu-union (g id other-id)
-  "the union part of algorithm union find"
-  (let ((x (dsu-find g id))
-        (y (dsu-find g other-id)))
-    (if (not (equal x y))
-        (setf (gethash y (agraph-parents-table g)) x)
-        nil)))
 
 ;; example from wiki
 ;; (let ((g (make-graph :graph-type 'undirected)))
