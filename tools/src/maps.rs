@@ -172,6 +172,14 @@ impl<T: Clone> Map<T> {
     }
 }
 
+impl<T: PartialEq + Eq + Clone> Map<T> {
+    /// get all coops of this ele
+    pub fn get_coops_of_ele(&self, ele: &T) -> impl Iterator<Item = (usize, usize)> {
+        self.iter()
+            .filter_map(|(coop, x)| if *x == *ele { Some(coop) } else { None })
+    }
+}
+
 impl<T: Display + Debug> Display for Map<T> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         for line in &self.inner {
@@ -181,7 +189,7 @@ impl<T: Display + Debug> Display for Map<T> {
     }
 }
 
-impl<'a, T: Clone> IntoIterator for &'a Map<T> {
+impl<'a, T: Clone + Eq + PartialEq> IntoIterator for &'a Map<T> {
     type Item = ((usize, usize), &'a T);
     type IntoIter = MapIter<'a, T>;
 
