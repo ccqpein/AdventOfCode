@@ -366,6 +366,7 @@ in map"
 
 (defun aoc-map-around-coop (map coop &key (dir 'hor-ver) can-beyond-range with-dir)
   "dir can be hor-ver, around, hor, or ver. return (list (around-coop [dir])*)"
+  (if (aoc-map-beyond-the-range map coop) (return-from aoc-map-around-coop nil))
   (let (offsets)
     (setf offsets
           (ecase dir
